@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>שָׁלוֹם לְעִבְרִית</title>
+<script>
+  // any capitalisation of /shalomleivrit goes to the app
+  var p = location.pathname;
+  if (p.toLowerCase().indexOf('/shalomleivrit') === 0 && p.indexOf('/shalomleivrit') !== 0)
+    location.replace('/shalomleivrit' + p.slice('/shalomleivrit'.length) + location.search + location.hash);
+</script>
+</head>
+<body style="font-family:Arial,sans-serif;text-align:center;padding:40px">
+<p>הדף לא נמצא.</p>
+<a href="/shalomleivrit/">שָׁלוֹם לְעִבְרִית</a>
+</body>
+</html>
