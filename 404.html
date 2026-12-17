@@ -1,17 +1,24 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>שָׁלוֹם לְעִבְרִית</title>
-<script>
-  // any capitalisation of /shalomleivrit goes to the app
-  var p = location.pathname;
-  if (p.toLowerCase().indexOf('/shalomleivrit') === 0 && p.indexOf('/shalomleivrit') !== 0)
-    location.replace('/shalomleivrit' + p.slice('/shalomleivrit'.length) + location.search + location.hash);
-</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found · nisimdottech</title>
+  <script>
+    var p = location.pathname;
+    var low = p.toLowerCase();
+    var routes = ['/nysitcom', '/shalomleivrit'];
+    for (var i = 0; i < routes.length; i++) {
+      var r = routes[i];
+      if ((low === r || low.indexOf(r + '/') === 0) && p.indexOf(r) !== 0) {
+        location.replace(r + p.slice(r.length) + location.search + location.hash);
+        break;
+      }
+    }
+  </script>
 </head>
-<body style="font-family:Arial,sans-serif;text-align:center;padding:40px">
-<p>הדף לא נמצא.</p>
-<a href="/shalomleivrit/">שָׁלוֹם לְעִבְרִית</a>
+<body style="font-family:system-ui,sans-serif;background:#18151f;color:#f4f0e8;text-align:center;padding:48px">
+  <h1>404 · Page Not Found</h1>
+  <p><a href="/" style="color:#f0c46c">Back to nisimdottech.github.io</a></p>
 </body>
 </html>
